@@ -19,14 +19,6 @@ const config = {
   		}
   	},
   	extend: {
-  		fontFamily: {
-  			tight: ['var(--font-inter-tight)', 'system-ui', 'sans-serif'],
-  			inter: ['var(--font-inter)', 'system-ui', 'sans-serif'],
-  			instrument: ['var(--font-instrument)', 'system-ui', 'sans-serif'],
-  			jet: ['var(--font-jetbrains)', 'ui-monospace', 'monospace'],
-  			plex: ['var(--font-plex)', 'system-ui', 'sans-serif'],
-  			plexmono: ['var(--font-plex-mono)', 'ui-monospace', 'monospace'],
-  		},
   		// borderRadius: {
   		// 	lg: 'var(--radius)',
   		// 	md: 'calc(var(--radius) - 2px)',

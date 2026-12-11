@@ -1,7 +1,6 @@
 
 import { Metadata } from 'next';
 import Changelog from './Changelog';
-import { DarkShell } from '@/components/site/DarkShell';
 
 export const metadata: Metadata = {
     // title: 'Welcome to Your Platform',
@@ -13,9 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function Page() {
-    return (
-        <DarkShell>
-            <Changelog />
-        </DarkShell>
-    );
+    return (<>
+        <Changelog />
+    </>);
 }

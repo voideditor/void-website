@@ -1,7 +1,6 @@
 'use client'
 
 import { Fragment, useState } from "react";
-import { PAGE_TITLE } from "@/components/site/styles";
 
 interface ChangelogEntry {
   name: string;
@@ -35,14 +34,6 @@ const CHANGELOG_ENTRIES: ChangelogEntry[] = [
   // },
 
 
-  {
-    name: "Beta Patch #8",
-    date: "Dec 2026",
-    changes: [
-      "Minor website improvements",
-      "Prepare to release Void v2!",
-    ]
-  },
   {
     name: "Beta Patch #7",
     version: 'v1.4.1',
@@ -180,22 +171,22 @@ const isFutureDate = (dateStr?: string) => {
 const ChangelogEntry = ({ name, date, version, changes, className }: ChangelogEntry) => {
   return (
     <div className={`md:grid md:grid-cols-[170px_1fr] gap-4 md:gap-8 transition-all duration-300 ${className}`}>
-      <div className="text-white/40 md:text-right md:pr-8 pt-0.5 md:border-r border-white/[0.08] mb-2 md:mb-0">
+      <div className="text-gray-500 md:text-right md:pr-8 pt-0.5 md:border-r border-gray-200 mb-2 md:mb-0">
         {date}
       </div>
       <div className="relative">
         <div className="flex flex-col gap-2 mb-4">
           <div className="flex items-center gap-4">
-            <h2 className="text-xl font-semibold text-white">{name}</h2>
+            <h2 className="text-xl font-semibold">{name}</h2>
           </div>
-          {!!version && <div className="text-white/40 text-sm ">
+          {!!version && <div className="text-gray-500 text-sm ">
             {version}
           </div>}
         </div>
 
-        <ul className="space-y-3 text-white/60 text-sm">
+        <ul className="space-y-3 text-gray-600 text-sm">
           {changes.map((change, index) => {
-            return (<li key={index} className={`list-disc list-outside ml-5 break-words marker:text-white/25`}>
+            return (<li key={index} className={`list-disc list-outside ml-5 break-words`}>
               {change}
             </li>);
           })}
@@ -216,15 +207,15 @@ const Changelog = () => {
   ))
 
   return (
-    <main className="min-h-screen">
-      <div className="max-w-5xl mx-auto px-6 md:px-8 pt-32 md:pt-40 pb-32">
-        <h1 className={PAGE_TITLE}>Changelog</h1>
-        <p className="text-lg text-white/55 mt-4 mb-14">All major updates and releases.</p>
+    <div className="min-h-screen ">
+      <div className="max-w-5xl mx-auto px-4 md:px-8 py-20 pb-32">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight mb-4">Changelog</h1>
+        <p className="text-lg md:text-lg text-gray-600 mb-8">All major updates and releases.</p>
         <div className="space-y-16">
           {changes}
         </div>
       </div>
-    </main>
+    </div>
   );
 }
 

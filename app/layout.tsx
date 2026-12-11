@@ -1,4 +1,4 @@
-import { SiteChrome } from "@/components/SiteChrome";
+import GlassProvider from "glass-js";
 // import GlassPromptBar from "glass-js-test";
 // import GlassPromptBar from "@/_src";
 
@@ -23,6 +23,9 @@ import { CSPostHogProvider } from '../components/providers'
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
 
+    const bg1 = 'rgba(255, 255, 255, 1)';
+    const bg2 = 'rgba(228, 229, 231, 0.85)';
+
     return (<>
 
         <html lang="en">
@@ -36,11 +39,15 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
 
             {/* <body className='text-black bg-gray-100 ' style={{ background: `url('/noise.png')` }}> */}
             <CSPostHogProvider>
-                {/* dark, like the site; the blog and /email paint their own light background (components/SiteChrome.tsx) */}
-                <body className='bg-[#050506] text-white'>
-                    <SiteChrome header={<Header />} footer={<Footer />}>
-                        {children}
-                    </SiteChrome>
+                <body className='text-black bg-gray-100' style={{ background: `linear-gradient(90deg, ${bg2} 0%, ${bg1} 25%, ${bg1} 75%, ${bg2} 100%)` }}>
+                    <div className='overflow-hidden rounded-sm'>
+                        {/* in dark mode, text-black is not the default */}
+                        <GlassProvider>
+                            <Header />
+                            {children}
+                            <Footer />
+                        </GlassProvider>
+                    </div>
                 </body>
             </CSPostHogProvider>
         </html>
