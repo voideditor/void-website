@@ -1,4 +1,6 @@
-import LandingPage from "@/components/landingpage/LandingPage";
+import OptionB from "@/components/design/OptionB";
+import { getRepoStats } from "@/components/design/shared";
+import { DarkShell } from "@/components/site/DarkShell";
 import { baseUrl } from "./sitemap";
 
 const title = 'Void'
@@ -34,9 +36,10 @@ export const metadata = {
 
 
 
-export default function Home() {
+export default async function Home() {
+  const { stars } = await getRepoStats()
   return (
-    <main className='min-h-screen'>
+    <DarkShell>
       <script
         type="application/ld+json"
         suppressHydrationWarning
@@ -58,7 +61,7 @@ export default function Home() {
           }),
         }}
       />
-      <LandingPage />
-    </main>
+      <OptionB stars={stars} />
+    </DarkShell>
   );
 }
