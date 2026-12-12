@@ -3,6 +3,8 @@ export const xLink = 'https://x.com/thevoideditor'
 
 // This is the legacy Void site (also served at legacy.voideditor.com), so its GitHub links go to the legacy repo.
 export const githubRepo = 'voideditor/void-legacy'
+// The star count shown next to GitHub links comes from the original repo, where Void's stars are.
+export const githubStarsRepo = 'voideditor/void'
 
 // export const contributeLink = `https://github.com/${githubRepo}/blob/main/HOW_TO_CONTRIBUTE.md`
 export const githubLink = `https://github.com/${githubRepo}#readme`
