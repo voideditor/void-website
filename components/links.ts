@@ -1,9 +1,12 @@
 export const discordLink = 'https://discord.gg/RSNjgaugJs'
 export const xLink = 'https://x.com/thevoideditor'
 
-// export const contributeLink = 'https://github.com/voideditor/void/blob/main/HOW_TO_CONTRIBUTE.md'
-export const githubLink = 'https://github.com/voideditor/void#readme'
-export const githubStarLink = 'https://github.com/voideditor/void'
+// This is the legacy Void site (also served at legacy.voideditor.com), so its GitHub links go to the legacy repo.
+export const githubRepo = 'voideditor/void-legacy'
+
+// export const contributeLink = `https://github.com/${githubRepo}/blob/main/HOW_TO_CONTRIBUTE.md`
+export const githubLink = `https://github.com/${githubRepo}#readme`
+export const githubStarLink = `https://github.com/${githubRepo}`
 
 export const support_email = 'hello@voideditor.com'
 export const emailLink = `mailto:${support_email}`
@@ -12,10 +15,10 @@ export const waitlistLink = '/email'
 export const changelogLink = '/changelog'
 export const downloadLink = '/download-beta'
 
-export const releaseLink = `https://github.com/voideditor/void/releases`
+export const releaseLink = `https://github.com/${githubRepo}/releases`
 export const binariesLink = `https://github.com/voideditor/binaries/releases`
 
-// const downloadPrefix = `https://github.com/voideditor/void/releases/latest/download`
+// const downloadPrefix = `https://github.com/${githubRepo}/releases/latest/download`
 // export const downloadOfOS = {
 //     mac: {
 //         // appleSilicon: `${downloadPrefix}/Void-Installer-darwin-arm64.dmg`,

@@ -36,7 +36,7 @@ function Hero({ stars }: { stars: number }) {
                         <Download className='size-4' /> Download
                     </TrackedLink>
                     <TrackedLink event='ButtonContribute' posthogLabel='hero' href={links.github} className={GHOST_BUTTON}>
-                        <FaGithub className='size-4' /> GitHub <span className='flex items-center gap-1 text-white/50'><Star className='size-3.5' />{formatK(stars)}</span>
+                        <FaGithub className='size-4' /> GitHub {stars > 0 && <span className='flex items-center gap-1 text-white/50'><Star className='size-3.5' />{formatK(stars)}</span>}
                     </TrackedLink>
                 </div>
                 <div className='mt-10 flex items-center justify-center gap-2 font-semibold text-white/40'>
@@ -205,7 +205,7 @@ function GetStarted() {
     )
 }
 
-export default function OptionB({ stars = 28000 }: { stars?: number; forks?: number }) {
+export default function OptionB({ stars = 0 }: { stars?: number; forks?: number }) {
     return (
         <>
             <style>{`

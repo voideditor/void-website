@@ -7,9 +7,9 @@
 
 
 
-This is the sourcecode for Void's website, https://voideditor.com.
+This is the sourcecode for Void's website, https://legacy.voideditor.com.
 
-See [void](http://github.com/voideditor/void) for our main repository.
+See [void-legacy](https://github.com/voideditor/void-legacy) for our main repository.
 
 
 ## Contributing
