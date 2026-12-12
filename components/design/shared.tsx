@@ -2,7 +2,7 @@
 import Image from 'next/image'
 import Link from 'next/link'
 import { shots, type ShotId } from './content'
-import { githubRepo } from '@/components/links'
+import { githubStarsRepo } from '@/components/links'
 
 export function Shot({ id, className, priority, sizes, style }: { id: ShotId; className?: string; priority?: boolean; sizes?: string; style?: React.CSSProperties }) {
     const s = shots[id]
@@ -12,11 +12,11 @@ export function Shot({ id, className, priority, sizes, style }: { id: ShotId; cl
     )
 }
 
-// Live GitHub numbers for the linked repo (cached for a day). 0 when the API can't say, for example while the
-// repo is private; the homepage then leaves the count off rather than showing a made-up number.
+// Live GitHub numbers for voideditor/void, where Void's stars are (cached for a day). 0 when the API can't
+// say; the homepage then leaves the count off rather than showing a made-up number.
 export async function getRepoStats() {
     try {
-        const res = await fetch(`https://api.github.com/repos/${githubRepo}`, { next: { revalidate: 86400 } })
+        const res = await fetch(`https://api.github.com/repos/${githubStarsRepo}`, { next: { revalidate: 86400 } })
         if (!res.ok) throw new Error(String(res.status))
         const d = await res.json()
         return { stars: d.stargazers_count as number, forks: d.forks_count as number }
